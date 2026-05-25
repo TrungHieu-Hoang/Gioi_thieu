@@ -1,0 +1,377 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0d001a;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ===== Canvas Background ===== */
+#lavaCanvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    filter: url(#goo);
+    pointer-events: none;
+}
+
+/* ===== Floating Particles ===== */
+.particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    animation: particleFloat linear infinite;
+    pointer-events: none;
+}
+
+@keyframes particleFloat {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ===== Container ===== */
+.container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 60px 20px 40px;
+}
+
+/* ===== Profile Header ===== */
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.avatar-glow {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 24px;
+}
+
+.avatar-glow::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #a855f7, #ec4899, #06b6d4, #8b5cf6, #a855f7);
+    animation: avatarSpin 6s linear infinite;
+    opacity: 0.6;
+    filter: blur(12px);
+}
+
+.avatar-ring {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    padding: 3px;
+    background: conic-gradient(from 0deg, #a855f7, #ec4899, #06b6d4, #8b5cf6, #a855f7);
+    animation: avatarSpin 6s linear infinite;
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a0033 0%, #0d001a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(13, 0, 26, 0.8);
+}
+
+.avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-name {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #e0c3fc 0%, #f5d0fe 30%, #8ec5fc 60%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.profile-bio {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.profile-divider {
+    width: 60px;
+    height: 2px;
+    margin: 20px auto 0;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.5), rgba(236, 72, 153, 0.5), transparent);
+    border-radius: 2px;
+}
+
+/* ===== Cards Grid ===== */
+.cards-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* ===== Glass Card ===== */
+.glass-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: all 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    overflow: hidden;
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.glass-card:nth-child(1) { animation-delay: 0.15s; }
+.glass-card:nth-child(2) { animation-delay: 0.25s; }
+.glass-card:nth-child(3) { animation-delay: 0.35s; }
+.glass-card:nth-child(4) { animation-delay: 0.45s; }
+.glass-card:nth-child(5) { animation-delay: 0.55s; }
+
+/* --- Background glow on hover --- */
+.card-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glass-card:hover .card-glow { opacity: 1; }
+
+.glass-card[data-platform="facebook"] .card-glow { background: radial-gradient(ellipse at 20% 50%, rgba(24,119,242,0.12) 0%, transparent 70%); }
+.glass-card[data-platform="tiktok"] .card-glow { background: radial-gradient(ellipse at 20% 50%, rgba(238,29,82,0.1) 0%, transparent 50%), radial-gradient(ellipse at 80% 50%, rgba(105,201,208,0.08) 0%, transparent 50%); }
+.glass-card[data-platform="github"] .card-glow { background: radial-gradient(ellipse at 20% 50%, rgba(200,200,220,0.1) 0%, transparent 70%); }
+.glass-card[data-platform="instagram"] .card-glow { background: radial-gradient(ellipse at 20% 50%, rgba(225,48,108,0.1) 0%, transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(252,175,69,0.06) 0%, transparent 50%); }
+.glass-card[data-platform="threads"] .card-glow { background: radial-gradient(ellipse at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 70%); }
+
+/* --- Highlight (top-left corner light) --- */
+.card-highlight {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100px; height: 100px;
+    background: radial-gradient(circle at 0% 0%, rgba(255,255,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* --- Shimmer Sweep --- */
+.card-shimmer {
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.05) 45%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 55%, transparent 65%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.glass-card:hover .card-shimmer {
+    animation: shimmerSweep 0.7s ease-out forwards;
+}
+
+/* --- Hover States --- */
+.glass-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.glass-card:active {
+    transform: translateY(-2px) scale(1.0);
+    transition-duration: 0.1s;
+}
+
+/* --- Platform-specific box-shadow on hover --- */
+.glass-card[data-platform="facebook"]:hover {
+    box-shadow: 0 8px 40px rgba(24,119,242,0.2), 0 0 0 1px rgba(24,119,242,0.15);
+}
+.glass-card[data-platform="tiktok"]:hover {
+    box-shadow: 0 8px 40px rgba(238,29,82,0.15), 0 4px 20px rgba(105,201,208,0.1), 0 0 0 1px rgba(238,29,82,0.12);
+}
+.glass-card[data-platform="github"]:hover {
+    box-shadow: 0 8px 40px rgba(200,200,220,0.15), 0 0 0 1px rgba(200,200,220,0.12);
+}
+.glass-card[data-platform="instagram"]:hover {
+    box-shadow: 0 8px 40px rgba(225,48,108,0.2), 0 4px 20px rgba(252,175,69,0.08), 0 0 0 1px rgba(225,48,108,0.15);
+}
+.glass-card[data-platform="threads"]:hover {
+    box-shadow: 0 8px 40px rgba(255,255,255,0.1), 0 0 0 1px rgba(255,255,255,0.12);
+}
+
+/* --- Icon --- */
+.card-icon {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    width: 46px; height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.7);
+    transition: all 0.4s ease;
+}
+
+/* Platform icon colors on hover */
+.glass-card[data-platform="facebook"]:hover .card-icon { color: #1877F2; background: rgba(24,119,242,0.12); border-color: rgba(24,119,242,0.2); }
+.glass-card[data-platform="tiktok"]:hover .card-icon { color: #ff0050; background: rgba(238,29,82,0.12); border-color: rgba(238,29,82,0.2); }
+.glass-card[data-platform="github"]:hover .card-icon { color: #e6edf3; background: rgba(230,237,243,0.1); border-color: rgba(230,237,243,0.15); }
+.glass-card[data-platform="instagram"]:hover .card-icon { color: #E1306C; background: rgba(225,48,108,0.12); border-color: rgba(225,48,108,0.2); }
+.glass-card[data-platform="threads"]:hover .card-icon { color: #fff; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); }
+
+/* --- Content --- */
+.card-content {
+    position: relative;
+    z-index: 3;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.card-platform {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: -0.2px;
+}
+
+.card-handle {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    font-weight: 400;
+}
+
+/* --- Arrow --- */
+.card-arrow {
+    position: relative;
+    z-index: 3;
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    color: rgba(255,255,255,0.2);
+    transition: all 0.4s ease;
+}
+
+.glass-card:hover .card-arrow {
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.08);
+    transform: translate(2px, -2px);
+}
+
+/* ===== Footer ===== */
+.footer {
+    margin-top: auto;
+    padding-top: 48px;
+    text-align: center;
+    animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+
+.footer p {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.2);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+.heart {
+    display: inline-block;
+    color: #ec4899;
+    animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmerSweep {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+@keyframes avatarSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+    .container { padding: 40px 16px 32px; }
+    .profile-name { font-size: 1.7rem; }
+    .glass-card { padding: 14px 16px; gap: 12px; }
+    .card-icon { width: 40px; height: 40px; }
+    .avatar-glow { width: 100px; height: 100px; }
+    .avatar-ring { width: 100px; height: 100px; }
+    .avatar-text { font-size: 34px; }
+}
+
+@media (min-width: 768px) {
+    .container { padding-top: 100px; }
+    .profile-name { font-size: 2.6rem; }
+}

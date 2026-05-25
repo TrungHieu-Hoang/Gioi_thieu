@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Liên kết mạng xã hội — Hoàng Hiếu">
+    <title>Hoàng Hiếu — Social Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur"/>
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8" result="goo"/>
+                <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+            </filter>
+        </defs>
+    </svg>
+    <canvas id="lavaCanvas"></canvas>
+    <div class="particles" id="particles"></div>
+    <main class="container" id="main-content">
+        <header class="profile-header" id="profile-header">
+            <div class="avatar-glow">
+                <div class="avatar-ring">
+                    <div class="avatar" id="avatar"><img src="img/avatar.jpg" alt="Hoàng Hiếu" class="avatar-img"></div>
+                </div>
+            </div>
+            <h1 class="profile-name">Hoàng Hiếu</h1>
+            <p class="profile-bio">Developer · Creator · Explorer</p>
+            <div class="profile-divider"></div>
+        </header>
+        <section class="cards-grid" id="cards-grid">
+            <a href="https://www.facebook.com/share/1BGdYwGyyp/" target="_blank" rel="noopener noreferrer" class="glass-card" data-platform="facebook" id="card-facebook">
+                <div class="card-glow"></div><div class="card-highlight"></div><div class="card-shimmer"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></div>
+                <div class="card-content"><span class="card-platform">Facebook</span><span class="card-handle">Hoàng Hiếu</span></div>
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+            </a>
+            <a href="https://www.tiktok.com/@hg.hieu132" target="_blank" rel="noopener noreferrer" class="glass-card" data-platform="tiktok" id="card-tiktok">
+                <div class="card-glow"></div><div class="card-highlight"></div><div class="card-shimmer"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.05a8.25 8.25 0 004.76 1.5V7.12a4.83 4.83 0 01-1-.43z"/></svg></div>
+                <div class="card-content"><span class="card-platform">TikTok</span><span class="card-handle">@hg.hieu132</span></div>
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+            </a>
+            <a href="https://github.com/TrungHieu-Hoang" target="_blank" rel="noopener noreferrer" class="glass-card" data-platform="github" id="card-github">
+                <div class="card-glow"></div><div class="card-highlight"></div><div class="card-shimmer"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></div>
+                <div class="card-content"><span class="card-platform">GitHub</span><span class="card-handle">@TrungHieu-Hoang</span></div>
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+            </a>
+            <a href="https://instagram.com/hgtrunghieu" target="_blank" rel="noopener noreferrer" class="glass-card" data-platform="instagram" id="card-instagram">
+                <div class="card-glow"></div><div class="card-highlight"></div><div class="card-shimmer"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+                <div class="card-content"><span class="card-platform">Instagram</span><span class="card-handle">@hgtrunghieu</span></div>
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+            </a>
+            <a href="https://www.threads.net/@hgtrunghieu" target="_blank" rel="noopener noreferrer" class="glass-card" data-platform="threads" id="card-threads">
+                <div class="card-glow"></div><div class="card-highlight"></div><div class="card-shimmer"></div>
+                <div class="card-icon"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.59 12c.025 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.96-.065-1.187.408-2.26 1.33-3.017.88-.724 2.104-1.126 3.449-1.134.964-.006 1.852.132 2.66.405.02-.468.013-.94-.022-1.398-.138-1.806-.645-2.442-1.004-2.737-.42-.344-1.142-.517-2.145-.517h-.063c-.833.005-1.55.2-2.131.578-.517.337-.897.823-1.13 1.445l-1.878-.726c.319-.852.876-1.548 1.655-2.07.91-.608 2.04-.933 3.36-.963h.105c1.378 0 2.527.293 3.416.87.975.636 1.588 1.627 1.77 2.862.055.35.083.763.087 1.225a8.8 8.8 0 011.003.453c1.137.585 2.005 1.46 2.51 2.533.703 1.496.74 4.098-1.217 6.022-1.762 1.732-3.94 2.48-7.05 2.502zm-.039-6.738c-.025 0-.049 0-.074.001-.96.038-1.717.3-2.189.757-.36.35-.534.788-.505 1.264.034.594.353 1.086.924 1.422.623.368 1.407.528 2.264.485 1.108-.06 1.947-.462 2.494-1.142.396-.492.676-1.143.838-1.946-.81-.328-1.741-.527-2.682-.575-.327-.017-.66-.043-.99-.054l-.08-.001v-.211z"/></svg></div>
+                <div class="card-content"><span class="card-platform">Threads</span><span class="card-handle">@hgtrunghieu</span></div>
+                <div class="card-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></div>
+            </a>
+        </section>
+        <footer class="footer" id="footer">
+            <p>Made with <span class="heart">♥</span> by Hoàng Hiếu</p>
+        </footer>
+    </main>
+    <script src="js/lava.js"></script>
+    <script src="js/cards.js"></script>
+</body>
+</html>
